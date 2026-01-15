@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Foto de Perfil WhatsApp</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .container {
+      display: flex;
+      gap: 30px;
+    }
+
+    .controls {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      width: 260px;
+    }
+
+    .controls label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .controls input {
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    .preview {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      background: url("template.png") no-repeat center;
+      background-size: cover;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .foto {
+      position: absolute;
+      top: 70px;          /* ajuste conforme seu layout */
+      left: 100px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .nome {
+      position: absolute;
+      bottom: 40px;
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="controls">
+    <h3>Gerar foto de perfil</h3>
+
+    <label>Foto</label>
+    <input type="file" accept="image/*" onchange="carregarFoto(event)">
+
+    <label>Nome</label>
+    <input type="text" placeholder="Digite o nome" oninput="atualizarNome(this.value)">
+
+    <button onclick="baixarImagem()">Baixar imagem</button>
+  </div>
+
+  <div class="preview" id="preview">
+    <img class="foto" id="foto">
+    <div class="nome" id="nome"></div>
+  </div>
+
+</div>
+
+<script>
+  function carregarFoto(event) {
+    const img = document.getElementById("foto");
+    img.src = URL.createObjectURL(event.target.files[0]);
+  }
+
+  function atualizarNome(valor) {
+    document.getElementById("nome").innerText = valor;
+  }
+
+  function baixarImagem() {
+    html2canvas(document.getElementById("preview")).then(canvas => {
+      const link = document.createElement("a");
+      link.download = "foto-perfil-whatsapp.png";
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+  }
+</script>
+
+<!-- Biblioteca para exportar imagem -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+</body>
+</html>
